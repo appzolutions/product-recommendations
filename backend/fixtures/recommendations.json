@@ -1,0 +1,402 @@
+[
+ {
+  "_id": "AE22CFXT3QZKUQJORVTGL3VQXAAA",
+  "recommendations": [
+   "B0PPD6012E",
+   "B0NMHPMLUG",
+   "B0545F98BV",
+   "B0F2DGGC8S",
+   "B0LRZ66YPX",
+   "B0UB3EVFXF",
+   "B0J15NBTRK",
+   "B0JXZ3M1PM",
+   "B00MKVQRNL",
+   "B0BPM1GCKP"
+  ],
+  "rated": [
+   {
+    "parent_asin": "B048NM86MG",
+    "rating": 4.0
+   },
+   {
+    "parent_asin": "B0RW1SN3NP",
+    "rating": 1.0
+   },
+   {
+    "parent_asin": "B0Q36SRC9G",
+    "rating": 4.0
+   },
+   {
+    "parent_asin": "B098L1QF20",
+    "rating": 5.0
+   },
+   {
+    "parent_asin": "B0A00AEFFH",
+    "rating": 1.0
+   },
+   {
+    "parent_asin": "B0Y3PZACNM",
+    "rating": 1.0
+   },
+   {
+    "parent_asin": "B0RNR8NCDA",
+    "rating": 5.0
+   },
+   {
+    "parent_asin": "B05B6CWGNM",
+    "rating": 5.0
+   },
+   {
+    "parent_asin": "B0U9MEJQ6E",
+    "rating": 5.0
+   },
+   {
+    "parent_asin": "B0C2YA0F5B",
+    "rating": 1.0
+   },
+   {
+    "parent_asin": "B0KMAPKJFY",
+    "rating": 3.0
+   },
+   {
+    "parent_asin": "B0F8VBN2NF",
+    "rating": 4.0
+   },
+   {
+    "parent_asin": "B0R67JX369",
+    "rating": 4.0
+   },
+   {
+    "parent_asin": "B04N9QU7AF",
+    "rating": 5.0
+   },
+   {
+    "parent_asin": "B0Y8FC4X2T",
+    "rating": 5.0
+   }
+  ]
+ },
+ {
+  "_id": "AE22323PICKFDFFMANILNBTZYXUA",
+  "recommendations": [
+   "B04N9QU7AF",
+   "B00MKVQRNL",
+   "B0JFS0G32J",
+   "B0WPGHPR0F",
+   "B0BPM1GCKP",
+   "B0Y3PZACNM",
+   "B0Y8FC4X2T",
+   "B0U9MEJQ6E",
+   "B0J15NBTRK",
+   "B0V6S71XF6"
+  ],
+  "rated": [
+   {
+    "parent_asin": "B0EEFPRAZZ",
+    "rating": 5.0
+   },
+   {
+    "parent_asin": "B0545F98BV",
+    "rating": 3.0
+   },
+   {
+    "parent_asin": "B0A00AEFFH",
+    "rating": 1.0
+   },
+   {
+    "parent_asin": "B0C2YA0F5B",
+    "rating": 3.0
+   }
+  ]
+ },
+ {
+  "_id": "AE222HFZDH6BPTYFOUWGGU63YSIQ",
+  "recommendations": [
+   "B0RNR8NCDA",
+   "B0UUBARCL2",
+   "B0WUKQYWZH",
+   "B00MKVQRNL",
+   "B0Y8FC4X2T",
+   "B0SN93B029",
+   "B0JXZ3M1PM",
+   "B048NJ20H1",
+   "B0BCNKQAUW",
+   "B0ENN6SMA6"
+  ],
+  "rated": [
+   {
+    "parent_asin": "B0K9947FQ4",
+    "rating": 5.0
+   },
+   {
+    "parent_asin": "B0DQTVXP1M",
+    "rating": 5.0
+   },
+   {
+    "parent_asin": "B0DY9KHZ4J",
+    "rating": 1.0
+   },
+   {
+    "parent_asin": "B0Y3PZACNM",
+    "rating": 5.0
+   },
+   {
+    "parent_asin": "B0F375VAEV",
+    "rating": 5.0
+   },
+   {
+    "parent_asin": "B0RW1SN3NP",
+    "rating": 3.0
+   }
+  ]
+ },
+ {
+  "_id": "A8075KTUTZE9T3EXEIGZ3H2AY4PS",
+  "recommendations": [
+   "B0Y3PZACNM",
+   "B0BPM1GCKP",
+   "B0V6S71XF6",
+   "B0JFS0G32J",
+   "B0J15NBTRK",
+   "B05B6CWGNM",
+   "B0C2YA0F5B",
+   "B00PVK9T7N",
+   "B0K9947FQ4",
+   "B014LA9EDC"
+  ],
+  "rated": [
+   {
+    "parent_asin": "B07W4WECTC",
+    "rating": 1.0
+   },
+   {
+    "parent_asin": "B0WQ8UBEG1",
+    "rating": 5.0
+   },
+   {
+    "parent_asin": "B0RW1SN3NP",
+    "rating": 5.0
+   }
+  ]
+ },
+ {
+  "_id": "AH3ANJSY8TVZ9FQMMYHVTR4V2YFG",
+  "recommendations": [
+   "B0RNR8NCDA",
+   "B0WPGHPR0F",
+   "B0JXZ3M1PM",
+   "B07W4WECTC",
+   "B00KZKWUM3",
+   "B0WUKQYWZH",
+   "B07YCETLH4",
+   "B0LG8AWF1N",
+   "B0PPD6012E",
+   "B0A00AEFFH"
+  ],
+  "rated": [
+   {
+    "parent_asin": "B0BPM1GCKP",
+    "rating": 3.0
+   },
+   {
+    "parent_asin": "B0C91H7FLE",
+    "rating": 5.0
+   },
+   {
+    "parent_asin": "B0C2YA0F5B",
+    "rating": 1.0
+   },
+   {
+    "parent_asin": "B0PJQYMWWN",
+    "rating": 3.0
+   },
+   {
+    "parent_asin": "B0Y8FC4X2T",
+    "rating": 5.0
+   }
+  ]
+ },
+ {
+  "_id": "AJGILLMZC3FGOCKH10EV16INJY4V",
+  "recommendations": [
+   "B0KMAPKJFY",
+   "B0A00AEFFH",
+   "B0YZH8X8NE",
+   "B07YCETLH4",
+   "B0UUBARCL2",
+   "B0Y8FC4X2T",
+   "B0F8VBN2NF",
+   "B0PPD6012E",
+   "B0RNR8NCDA",
+   "B0KRL0LWP0"
+  ],
+  "rated": [
+   {
+    "parent_asin": "B098L1QF20",
+    "rating": 5.0
+   },
+   {
+    "parent_asin": "B0V6S71XF6",
+    "rating": 3.0
+   },
+   {
+    "parent_asin": "B0K9947FQ4",
+    "rating": 3.0
+   },
+   {
+    "parent_asin": "B0Y3PZACNM",
+    "rating": 3.0
+   },
+   {
+    "parent_asin": "B0F2DGGC8S",
+    "rating": 5.0
+   },
+   {
+    "parent_asin": "B04ZCJXYF6",
+    "rating": 4.0
+   },
+   {
+    "parent_asin": "B0SSTX829G",
+    "rating": 3.0
+   },
+   {
+    "parent_asin": "B0LRZ66YPX",
+    "rating": 5.0
+   }
+  ]
+ },
+ {
+  "_id": "A0AZUP7BQVMVT2G9YN6VSGKQ8T9O",
+  "recommendations": [
+   "B0Y3PZACNM",
+   "B0R67JX369",
+   "B048NM86MG",
+   "B0RW1SN3NP",
+   "B0A00AEFFH",
+   "B0RNR8NCDA",
+   "B07YCETLH4",
+   "B014LA9EDC",
+   "B07W4WECTC",
+   "B0U9MEJQ6E"
+  ],
+  "rated": [
+   {
+    "parent_asin": "B0PPD6012E",
+    "rating": 5.0
+   },
+   {
+    "parent_asin": "B0C91H7FLE",
+    "rating": 5.0
+   },
+   {
+    "parent_asin": "B00KZKWUM3",
+    "rating": 4.0
+   }
+  ]
+ },
+ {
+  "_id": "AW66JM7MBMFIP40VVFXR3H2IP889",
+  "recommendations": [
+   "B0ENN6SMA6",
+   "B0DY9KHZ4J",
+   "B0LG8AWF1N",
+   "B04ZCJXYF6",
+   "B04N9QU7AF",
+   "B07YCETLH4",
+   "B014LA9EDC",
+   "B0R67JX369",
+   "B07W4WECTC",
+   "B0C2YA0F5B"
+  ],
+  "rated": [
+   {
+    "parent_asin": "B0BZ10NZ0K",
+    "rating": 1.0
+   },
+   {
+    "parent_asin": "B0SN93B029",
+    "rating": 5.0
+   },
+   {
+    "parent_asin": "B00MKVQRNL",
+    "rating": 5.0
+   },
+   {
+    "parent_asin": "B0BCNKQAUW",
+    "rating": 5.0
+   },
+   {
+    "parent_asin": "B0CB6YVCBE",
+    "rating": 1.0
+   },
+   {
+    "parent_asin": "B0DCMUZ9JF",
+    "rating": 4.0
+   },
+   {
+    "parent_asin": "B0RW1SN3NP",
+    "rating": 5.0
+   },
+   {
+    "parent_asin": "B0WQ8UBEG1",
+    "rating": 1.0
+   },
+   {
+    "parent_asin": "B0KMAPKJFY",
+    "rating": 5.0
+   },
+   {
+    "parent_asin": "B0F375VAEV",
+    "rating": 5.0
+   },
+   {
+    "parent_asin": "B0F8VBN2NF",
+    "rating": 3.0
+   },
+   {
+    "parent_asin": "B0RNR8NCDA",
+    "rating": 4.0
+   },
+   {
+    "parent_asin": "B0G3RQ79X5",
+    "rating": 4.0
+   },
+   {
+    "parent_asin": "B0U9MEJQ6E",
+    "rating": 5.0
+   },
+   {
+    "parent_asin": "B0NMHPMLUG",
+    "rating": 3.0
+   },
+   {
+    "parent_asin": "B0SSTX829G",
+    "rating": 1.0
+   },
+   {
+    "parent_asin": "B0A00AEFFH",
+    "rating": 1.0
+   },
+   {
+    "parent_asin": "B0YZH8X8NE",
+    "rating": 4.0
+   },
+   {
+    "parent_asin": "B0UUBARCL2",
+    "rating": 5.0
+   },
+   {
+    "parent_asin": "B01BHGRS41",
+    "rating": 4.0
+   },
+   {
+    "parent_asin": "B00KZKWUM3",
+    "rating": 1.0
+   },
+   {
+    "parent_asin": "B0LRZ66YPX",
+    "rating": 4.0
+   }
+  ]
+ }
+]

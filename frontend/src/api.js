@@ -12,17 +12,16 @@ async function getJson(path) {
   }
   const body = await response.json().catch(() => ({}));
   if (!response.ok) {
+    if (response.status === 404) {
+      throw new Error("No recommendations for this user ID. Only users with 3 or more ratings have recommendations; check the ID or pick a demo user.");
+    }
     throw new Error(body.detail || `The API answered with status ${response.status}.`);
   }
   return body;
 }
 
-export function getSampleUsers(limit = 4) {
-  return getJson(`/api/users/sample?limit=${limit}`);
-}
-
 export async function getRecommendations(userId) {
   const started = performance.now();
-  const data = await getJson(`/api/users/${encodeURIComponent(userId)}/recommendations`);
+  const data = await getJson(`/recommendations/${encodeURIComponent(userId)}`);
   return { ...data, round_trip_ms: performance.now() - started };
 }

@@ -1,54 +1,43 @@
-import { useEffect, useState } from "react";
-import { getRecommendations, getSampleUsers } from "./api.js";
+import { useState } from "react";
+import { getRecommendations } from "./api.js";
 
-const shortId = (id) => (id.length > 12 ? `${id.slice(0, 6)}…${id.slice(-4)}` : id);
-const formatPrice = (price) => (price == null ? "Price not listed" : `$${price.toFixed(2)}`);
-const formatDate = (ms) =>
-  ms ? new Date(ms).toLocaleDateString("en-CA", { year: "numeric", month: "short" }) : "";
+// Demo users checked by the team (model handoff, step 6): each gets sensible recommendations
+const DEMO_USERS = [
+  { id: "AE22CFXT3QZKUQJORVTGL3VQXAAA", label: "Nintendo 3DS owner" },
+  { id: "AE22323PICKFDFFMANILNBTZYXUA", label: "PC gaming keyboard buyer" },
+  { id: "AE222HFZDH6BPTYFOUWGGU63YSIQ", label: "Xbox owner" },
+];
 
-// Predicted rating (1–5) drawn as a five-segment meter, filled to the exact score
-function RatingMeter({ value }) {
-  return (
-    <div className="meter" role="img" aria-label={`Predicted rating ${value.toFixed(1)} out of 5`}>
-      {[1, 2, 3, 4, 5].map((n) => {
-        const fill = Math.max(0, Math.min(1, value - (n - 1)));
-        return (
-          <span key={n} className="meter-cell">
-            <span className="meter-fill" style={{ width: `${fill * 100}%` }} />
-          </span>
-        );
-      })}
-      <span className="meter-value">{value.toFixed(1)}</span>
-    </div>
-  );
-}
+const formatPrice = (price) => (price == null ? "Price unavailable" : `$${price.toFixed(2)}`);
 
 function Stars({ value }) {
+  const full = Math.round(value);
   return (
     <span className="stars" aria-label={`Rated ${value} out of 5`}>
-      {"★".repeat(Math.round(value))}
-      <span className="stars-empty">{"★".repeat(5 - Math.round(value))}</span>
+      {"★".repeat(full)}
+      <span className="stars-empty">{"★".repeat(5 - full)}</span>
     </span>
   );
 }
 
+function ProductImage({ src, title }) {
+  const [failed, setFailed] = useState(false);
+  if (!src || failed) {
+    return <div className="thumb thumb-empty" aria-hidden="true" />;
+  }
+  return <img className="thumb" src={src} alt="" loading="lazy" onError={() => setFailed(true)} title={title} />;
+}
+
 export default function App() {
   const [userId, setUserId] = useState("");
-  const [samples, setSamples] = useState([]);
   const [result, setResult] = useState(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
-    getSampleUsers()
-      .then((data) => setSamples(data.user_ids))
-      .catch(() => setSamples([]));
-  }, []);
-
   async function load(id) {
     const clean = id.trim();
     if (!clean) {
-      setError("Enter a user ID, or pick one of the sample users.");
+      setError("Enter a user ID, or pick one of the demo users.");
       return;
     }
     setUserId(clean);
@@ -64,12 +53,14 @@ export default function App() {
     }
   }
 
+  const demoLabel = result && DEMO_USERS.find((d) => d.id === result.user_id)?.label;
+
   return (
     <div className="page">
       <header className="masthead">
         <h1>Game Picks</h1>
         <p className="lede">
-          Personal video game recommendations, learned by Spark from millions of Amazon reviews.
+          Video game and accessory recommendations, learned by Spark from over a million Amazon ratings.
         </p>
       </header>
 
@@ -86,7 +77,7 @@ export default function App() {
             id="user-id"
             value={userId}
             onChange={(e) => setUserId(e.target.value)}
-            placeholder="e.g. AGBFYI2DDIKXC5Y4FARTYDTQBMFQ"
+            placeholder="e.g. AE222HFZDH6BPTYFOUWGGU63YSIQ"
             autoComplete="off"
             spellCheck="false"
           />
@@ -94,16 +85,14 @@ export default function App() {
             {loading ? "Loading…" : "Show recommendations"}
           </button>
         </div>
-        {samples.length > 0 && (
-          <div className="samples">
-            <span>Try a sample user:</span>
-            {samples.map((id) => (
-              <button type="button" key={id} className="sample" onClick={() => load(id)} title={id}>
-                {shortId(id)}
-              </button>
-            ))}
-          </div>
-        )}
+        <div className="samples">
+          <span>Try a demo user:</span>
+          {DEMO_USERS.map((d) => (
+            <button type="button" key={d.id} className="sample" onClick={() => load(d.id)} title={d.id}>
+              {d.label}
+            </button>
+          ))}
+        </div>
       </form>
 
       {error && (
@@ -113,22 +102,22 @@ export default function App() {
       )}
 
       {!result && !error && (
-        <p className="empty">Pick a sample user above to see what the model recommends for them.</p>
+        <p className="empty">Pick a demo user above to see what the model recommends for them.</p>
       )}
 
       {result && (
         <main className="results" aria-live="polite">
           <aside className="history">
             <h2>Rated before</h2>
-            <p className="hint">What this user actually rated on Amazon.</p>
+            <p className="hint">
+              {result.rated_total} {result.rated_total === 1 ? "product" : "products"} this user rated on Amazon
+              {result.rated_total > result.rated.length && ` (first ${result.rated.length} shown)`}.
+            </p>
             <ul>
-              {result.past_ratings.map((p) => (
-                <li key={p.product_id}>
-                  <span className="history-title">{p.title || p.product_id}</span>
-                  <span className="history-meta">
-                    <Stars value={p.rating} />
-                    <span>{formatDate(p.timestamp)}</span>
-                  </span>
+              {result.rated.map((p) => (
+                <li key={p.parent_asin}>
+                  <span className="history-title">{p.title || p.parent_asin}</span>
+                  <Stars value={p.rating} />
                 </li>
               ))}
             </ul>
@@ -137,27 +126,24 @@ export default function App() {
           <section className="picks">
             <div className="picks-head">
               <div>
-                <h2>Recommended for this user</h2>
-                <p className="hint">Bars show how many stars the model predicts this user would give, out of 5.</p>
+                <h2>Recommended for this user{demoLabel && ` (${demoLabel})`}</h2>
+                <p className="hint">Ranked best first. Products the user already rated are never recommended.</p>
               </div>
               <p className="timing">
-                Answered in {Math.round(result.round_trip_ms)} ms ({result.server_time_ms.toFixed(1)} ms on the
-                server)
+                Answered in {Math.round(result.round_trip_ms)} ms (database lookup {result.db_lookup_ms.toFixed(1)} ms)
               </p>
             </div>
             <ol>
               {result.recommendations.map((r) => (
-                <li key={r.product_id} className={r.rank === 1 ? "pick top" : "pick"}>
+                <li key={r.parent_asin} className={r.rank === 1 ? "pick top" : "pick"}>
                   <span className="rank">{r.rank}</span>
+                  <ProductImage src={r.image_url} title={r.title} />
                   <div className="pick-body">
-                    <h3>{r.title || r.product_id}</h3>
+                    <h3>{r.title || r.parent_asin}</h3>
                     <p className="pick-meta">
-                      {formatPrice(r.price)}
-                      {r.average_rating != null && <>, Amazon average {r.average_rating.toFixed(1)}</>}
+                      <span className={r.price == null ? "no-price" : "price"}>{formatPrice(r.price)}</span>
+                      {r.average_rating != null && <span>Amazon rating {r.average_rating.toFixed(1)} out of 5</span>}
                     </p>
-                  </div>
-                  <div className="pick-score">
-                    <RatingMeter value={r.predicted_rating} />
                   </div>
                 </li>
               ))}
@@ -167,7 +153,7 @@ export default function App() {
       )}
 
       <footer className="foot">
-        Recommendations are pre-computed with Spark MLlib (ALS) and served from MongoDB.
+        Recommendations are pre-computed with Spark MLlib (ALS) and served from MongoDB Atlas.
       </footer>
     </div>
   );

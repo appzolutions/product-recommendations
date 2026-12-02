@@ -1,386 +1,482 @@
 [
  {
-  "_id": "B0EGZD8PCF",
-  "title": "Mystic Kingdom (Nintendo Switch)",
-  "main_category": "Video Games",
-  "price": 29.99,
-  "average_rating": 3.8,
-  "rating_number": 9040
- },
- {
-  "_id": "B0QD1DQCJU",
-  "title": "Hyper Quest (Nintendo Switch)",
-  "main_category": "Video Games",
-  "price": 29.99,
-  "average_rating": 4.3,
-  "rating_number": 9191
- },
- {
-  "_id": "B0ZGEDP73W",
-  "title": "Turbo Arena (PlayStation 5)",
-  "main_category": "Video Games",
-  "price": 9.99,
-  "average_rating": 3.9,
-  "rating_number": 4082
- },
- {
-  "_id": "B0X4UEH82L",
-  "title": "Turbo Rally HD Remaster (PC)",
-  "main_category": "Video Games",
-  "price": 39.99,
-  "average_rating": 4.8,
-  "rating_number": 6921
- },
- {
-  "_id": "B0XY75EFT6",
-  "title": "Pixel Legends (Xbox Series X)",
-  "main_category": "Video Games",
-  "price": 29.99,
-  "average_rating": 3.5,
-  "rating_number": 5084
- },
- {
-  "_id": "B0B5YLH7DP",
-  "title": "Ancient Raiders (Xbox Series X)",
-  "main_category": "Video Games",
-  "price": 39.99,
-  "average_rating": 4.5,
-  "rating_number": 6531
- },
- {
-  "_id": "B0TJ3T2Y0Q",
-  "title": "Rogue League Collection (PC)",
-  "main_category": "Video Games",
-  "price": 39.99,
-  "average_rating": 3.6,
-  "rating_number": 3834
- },
- {
-  "_id": "B0SUAK2ZWJ",
-  "title": "Star League (PlayStation 5)",
-  "main_category": "Video Games",
-  "price": 19.99,
-  "average_rating": 4.1,
-  "rating_number": 9175
- },
- {
-  "_id": "B061DNEP4L",
-  "title": "Rogue Dungeon (Nintendo Switch)",
+  "_id": "B048NM86MG",
+  "title": "Galaxy League (PC)",
   "main_category": "Video Games",
   "price": null,
-  "average_rating": 4.3,
-  "rating_number": 1689
+  "average_rating": 3.8,
+  "image_url": null
  },
  {
-  "_id": "B0BEP0KSYZ",
-  "title": "Star Kingdom (Xbox Series X)",
+  "_id": "B014LA9EDC",
+  "title": "Sample Wireless Gaming Headset for Nintendo Switch",
   "main_category": "Video Games",
-  "price": 29.99,
-  "average_rating": 4.7,
-  "rating_number": 7646
+  "price": null,
+  "average_rating": 3.9,
+  "image_url": null
  },
  {
-  "_id": "B0GXS6L9BP",
-  "title": "Robot League (PlayStation 5)",
+  "_id": "B04N9QU7AF",
+  "title": "Lost Frontier (Xbox Series X)",
   "main_category": "Video Games",
-  "price": 69.99,
-  "average_rating": 3.6,
-  "rating_number": 8911
+  "price": null,
+  "average_rating": 4.0,
+  "image_url": null
  },
  {
-  "_id": "B0S9ZLYQ8X",
-  "title": "Star Raiders (Nintendo Switch)",
+  "_id": "B0WQ8UBEG1",
+  "title": "Sample Pro Controller for Xbox Series X",
   "main_category": "Video Games",
-  "price": 49.99,
+  "price": null,
+  "average_rating": 4.0,
+  "image_url": null
+ },
+ {
+  "_id": "B0PPD6012E",
+  "title": "Starfall Racer (Nintendo 3DS)",
+  "main_category": "Video Games",
+  "price": 24.99,
   "average_rating": 4.6,
-  "rating_number": 6576
+  "image_url": null
  },
  {
-  "_id": "B0BBT6SNY4",
-  "title": "Lost Odyssey (Xbox Series X)",
+  "_id": "B0XA2HJRGA",
+  "title": "Pixel Quest (Xbox Series X)",
   "main_category": "Video Games",
-  "price": 69.99,
-  "average_rating": 4.8,
-  "rating_number": 5986
+  "price": null,
+  "average_rating": 4.6,
+  "image_url": null
  },
  {
-  "_id": "B0XP6A6YFH",
-  "title": "Iron Rally Collection (PlayStation 5)",
+  "_id": "B048NJ20H1",
+  "title": "Galaxy League (PlayStation 5)",
+  "main_category": "Video Games",
+  "price": null,
+  "average_rating": 3.9,
+  "image_url": null
+ },
+ {
+  "_id": "B0BPM1GCKP",
+  "title": "Thunder Island (Xbox Series X)",
+  "main_category": "Video Games",
+  "price": null,
+  "average_rating": 3.6,
+  "image_url": null
+ },
+ {
+  "_id": "B0EEFPRAZZ",
+  "title": "Sample Gaming Mouse for PC",
+  "main_category": "Video Games",
+  "price": 24.99,
+  "average_rating": 4.8,
+  "image_url": null
+ },
+ {
+  "_id": "B00MKVQRNL",
+  "title": "Thunder Island (PlayStation 5)",
+  "main_category": "Video Games",
+  "price": 59.99,
+  "average_rating": 3.9,
+  "image_url": null
+ },
+ {
+  "_id": "B0F2DGGC8S",
+  "title": "Sample Rechargeable Battery Pack for Nintendo Switch",
+  "main_category": "Video Games",
+  "price": null,
+  "average_rating": 4.5,
+  "image_url": null
+ },
+ {
+  "_id": "B0U9MEJQ6E",
+  "title": "Thunder Island (PC)",
+  "main_category": "Video Games",
+  "price": null,
+  "average_rating": 4.8,
+  "image_url": null
+ },
+ {
+  "_id": "B0DCMUZ9JF",
+  "title": "Lost Frontier (PlayStation 5)",
+  "main_category": "Video Games",
+  "price": null,
+  "average_rating": 4.8,
+  "image_url": null
+ },
+ {
+  "_id": "B0CB6YVCBE",
+  "title": "Sample Carrying Case for Nintendo Switch",
+  "main_category": "Video Games",
+  "price": null,
+  "average_rating": 4.5,
+  "image_url": null
+ },
+ {
+  "_id": "B04ZCJXYF6",
+  "title": "Pixel Quest (Nintendo 3DS)",
+  "main_category": "Video Games",
+  "price": 168.75,
+  "average_rating": 4.7,
+  "image_url": null
+ },
+ {
+  "_id": "B0A00AEFFH",
+  "title": "Sample Wireless Gaming Headset for PC",
   "main_category": "Video Games",
   "price": 49.99,
-  "average_rating": 4.1,
-  "rating_number": 2936
+  "average_rating": 4.5,
+  "image_url": null
  },
  {
-  "_id": "B01FLLJBK5",
-  "title": "Hyper Chronicles Collection (PC)",
+  "_id": "B0545F98BV",
+  "title": "Frozen Strike (Nintendo Switch)",
+  "main_category": "Video Games",
+  "price": 49.99,
+  "average_rating": 3.6,
+  "image_url": null
+ },
+ {
+  "_id": "B07SAZVKN9",
+  "title": "Sample Pro Controller for PC",
+  "main_category": "Video Games",
+  "price": null,
+  "average_rating": 4.8,
+  "image_url": null
+ },
+ {
+  "_id": "B0RW1SN3NP",
+  "title": "Sample Rechargeable Battery Pack for PC",
+  "main_category": "Video Games",
+  "price": null,
+  "average_rating": 4.4,
+  "image_url": null
+ },
+ {
+  "_id": "B07YCETLH4",
+  "title": "Iron Arena (PlayStation 5)",
+  "main_category": "Video Games",
+  "price": null,
+  "average_rating": 4.8,
+  "image_url": null
+ },
+ {
+  "_id": "B07W4WECTC",
+  "title": "Sample Screen Protector for Nintendo Switch",
   "main_category": "Video Games",
   "price": 39.99,
   "average_rating": 4.3,
-  "rating_number": 7783
+  "image_url": null
  },
  {
-  "_id": "B0BAG9J3NP",
-  "title": "Frozen Kingdom (PlayStation 5)",
+  "_id": "B0J15NBTRK",
+  "title": "Thunder Island (Nintendo 3DS)",
+  "main_category": "Video Games",
+  "price": 89.99,
+  "average_rating": 3.7,
+  "image_url": null
+ },
+ {
+  "_id": "B0ENN6SMA6",
+  "title": "Galaxy League (Xbox Series X)",
+  "main_category": "Video Games",
+  "price": null,
+  "average_rating": 3.6,
+  "image_url": null
+ },
+ {
+  "_id": "B098L1QF20",
+  "title": "Turbo Rally (Nintendo Switch)",
+  "main_category": "Video Games",
+  "price": null,
+  "average_rating": 4.2,
+  "image_url": null
+ },
+ {
+  "_id": "B0WPGHPR0F",
+  "title": "Sample Charging Dock for PC",
+  "main_category": "Video Games",
+  "price": 59.99,
+  "average_rating": 4.9,
+  "image_url": null
+ },
+ {
+  "_id": "B0Y8FC4X2T",
+  "title": "Sample Gaming Mouse for Nintendo 3DS",
+  "main_category": "Video Games",
+  "price": null,
+  "average_rating": 3.6,
+  "image_url": null
+ },
+ {
+  "_id": "B0K9947FQ4",
+  "title": "Iron Arena (PC)",
+  "main_category": "Video Games",
+  "price": null,
+  "average_rating": 4.0,
+  "image_url": null
+ },
+ {
+  "_id": "B00PVK9T7N",
+  "title": "Sample Gaming Mouse for Xbox Series X",
   "main_category": "Video Games",
   "price": null,
   "average_rating": 3.7,
-  "rating_number": 8223
+  "image_url": null
  },
  {
-  "_id": "B0DY5928JK",
-  "title": "Lost Chronicles Collection (PlayStation 5)",
-  "main_category": "Video Games",
-  "price": 19.99,
-  "average_rating": 4.7,
-  "rating_number": 3012
- },
- {
-  "_id": "B0DW996GDR",
-  "title": "Star Kingdom Collection (Nintendo Switch)",
-  "main_category": "Video Games",
-  "price": 19.99,
-  "average_rating": 4.6,
-  "rating_number": 8330
- },
- {
-  "_id": "B04W88NT48",
-  "title": "Ancient Racer (Nintendo Switch)",
-  "main_category": "Video Games",
-  "price": 9.99,
-  "average_rating": 4.2,
-  "rating_number": 4069
- },
- {
-  "_id": "B02H14WER3",
-  "title": "Galaxy Odyssey (PlayStation 5)",
-  "main_category": "Video Games",
-  "price": null,
-  "average_rating": 4.4,
-  "rating_number": 2016
- },
- {
-  "_id": "B0QG17LQL3",
-  "title": "Shadow Party Deluxe Edition (PC)",
-  "main_category": "Video Games",
-  "price": 14.99,
-  "average_rating": 3.9,
-  "rating_number": 3219
- },
- {
-  "_id": "B0X54B0X9U",
-  "title": "Frozen Chronicles HD Remaster (Nintendo Switch)",
-  "main_category": "Video Games",
-  "price": 29.99,
-  "average_rating": 3.6,
-  "rating_number": 3756
- },
- {
-  "_id": "B0TJ3S1K87",
-  "title": "Crystal Legends 2 (PlayStation 5)",
-  "main_category": "Video Games",
-  "price": 29.99,
-  "average_rating": 3.8,
-  "rating_number": 3015
- },
- {
-  "_id": "B0SFQESH5A",
-  "title": "Hyper Legends 2 (Nintendo Switch)",
-  "main_category": "Video Games",
-  "price": 14.99,
-  "average_rating": 4.8,
-  "rating_number": 4400
- },
- {
-  "_id": "B0HLSDMNVV",
-  "title": "Shadow Quest (PlayStation 5)",
+  "_id": "B0C91H7FLE",
+  "title": "Neon Raiders (Nintendo 3DS)",
   "main_category": "Video Games",
   "price": 49.99,
-  "average_rating": 3.8,
-  "rating_number": 8205
+  "average_rating": 4.1,
+  "image_url": null
  },
  {
-  "_id": "B0SCAB8N86",
-  "title": "Turbo Frontier (Nintendo Switch)",
-  "main_category": "Video Games",
-  "price": 9.99,
-  "average_rating": 3.6,
-  "rating_number": 7092
- },
- {
-  "_id": "B0PQXNJ1YD",
-  "title": "Robot Dungeon (Xbox Series X)",
-  "main_category": "Video Games",
-  "price": 19.99,
-  "average_rating": 3.5,
-  "rating_number": 4199
- },
- {
-  "_id": "B0RUC5MLT4",
-  "title": "Hyper Tactics Collection (Xbox Series X)",
+  "_id": "B0R67JX369",
+  "title": "Sample Screen Protector for Xbox Series X",
   "main_category": "Video Games",
   "price": null,
+  "average_rating": 3.8,
+  "image_url": null
+ },
+ {
+  "_id": "B0BCNKQAUW",
+  "title": "Sample Gaming Mouse for PlayStation 5",
+  "main_category": "Video Games",
+  "price": 24.99,
+  "average_rating": 4.4,
+  "image_url": null
+ },
+ {
+  "_id": "B0SN93B029",
+  "title": "Galaxy League (Nintendo Switch)",
+  "main_category": "Video Games",
+  "price": 59.99,
   "average_rating": 3.9,
-  "rating_number": 5401
+  "image_url": null
  },
  {
-  "_id": "B0YMAX0F6T",
-  "title": "Mystic Rally HD Remaster (PlayStation 5)",
-  "main_category": "Video Games",
-  "price": 49.99,
-  "average_rating": 3.8,
-  "rating_number": 93
- },
- {
-  "_id": "B01C1BVVQF",
-  "title": "Iron Frontier (PlayStation 5)",
-  "main_category": "Video Games",
-  "price": 39.99,
-  "average_rating": 4.4,
-  "rating_number": 6393
- },
- {
-  "_id": "B0838J98BQ",
-  "title": "Mystic League Deluxe Edition (Nintendo Switch)",
+  "_id": "B0PJQYMWWN",
+  "title": "Sample Mechanical Gaming Keyboard for Nintendo Switch",
   "main_category": "Video Games",
   "price": null,
-  "average_rating": 3.5,
-  "rating_number": 5921
- },
- {
-  "_id": "B0BR7SA5E8",
-  "title": "Crystal Dungeon (Nintendo Switch)",
-  "main_category": "Video Games",
-  "price": 29.99,
-  "average_rating": 4.4,
-  "rating_number": 1094
- },
- {
-  "_id": "B0RPQ570E6",
-  "title": "Robot Frontier (Xbox Series X)",
-  "main_category": "Video Games",
-  "price": 59.99,
-  "average_rating": 4.6,
-  "rating_number": 3260
- },
- {
-  "_id": "B0JA6D7TGP",
-  "title": "Iron Kingdom (Xbox Series X)",
-  "main_category": "Video Games",
-  "price": 59.99,
-  "average_rating": 4.5,
-  "rating_number": 4690
- },
- {
-  "_id": "B0NVF6BU5E",
-  "title": "Ancient Island (Nintendo Switch)",
-  "main_category": "Video Games",
-  "price": 9.99,
   "average_rating": 4.9,
-  "rating_number": 6350
+  "image_url": null
  },
  {
-  "_id": "B09SZJ8THZ",
-  "title": "Neon Odyssey 2 (PlayStation 5)",
-  "main_category": "Video Games",
-  "price": 9.99,
-  "average_rating": 4.0,
-  "rating_number": 2618
- },
- {
-  "_id": "B0Y0WHXAWX",
-  "title": "Rogue Raiders (PC)",
-  "main_category": "Video Games",
-  "price": 29.99,
-  "average_rating": 4.8,
-  "rating_number": 3219
- },
- {
-  "_id": "B00EZ3TDTG",
-  "title": "Star Raiders 2 (PC)",
+  "_id": "B0JFS0G32J",
+  "title": "Sample Carrying Case for PlayStation 5",
   "main_category": "Video Games",
   "price": null,
   "average_rating": 4.4,
-  "rating_number": 2451
+  "image_url": null
  },
  {
-  "_id": "B0NZ3B1PFD",
-  "title": "Lost Frontier (Xbox Series X)",
+  "_id": "B0YZH8X8NE",
+  "title": "Sample Pro Controller for PlayStation 5",
   "main_category": "Video Games",
-  "price": 14.99,
+  "price": null,
+  "average_rating": 3.6,
+  "image_url": null
+ },
+ {
+  "_id": "B0NMHPMLUG",
+  "title": "Sample Rechargeable Battery Pack for PlayStation 5",
+  "main_category": "Video Games",
+  "price": 24.99,
+  "average_rating": 4.8,
+  "image_url": null
+ },
+ {
+  "_id": "B0Y3PZACNM",
+  "title": "Neon Raiders (Nintendo Switch)",
+  "main_category": "Video Games",
+  "price": null,
   "average_rating": 4.1,
-  "rating_number": 2282
+  "image_url": null
  },
  {
-  "_id": "B062XUVSS1",
-  "title": "Thunder League Deluxe Edition (PlayStation 5)",
+  "_id": "B0LG8AWF1N",
+  "title": "Crystal Kingdom (Nintendo Switch)",
   "main_category": "Video Games",
-  "price": 59.99,
+  "price": null,
+  "average_rating": 4.9,
+  "image_url": null
+ },
+ {
+  "_id": "B0JXZ3M1PM",
+  "title": "Sample Carrying Case for PC",
+  "main_category": "Video Games",
+  "price": null,
+  "average_rating": 4.0,
+  "image_url": null
+ },
+ {
+  "_id": "B0DQTVXP1M",
+  "title": "Starfall Racer (Xbox Series X)",
+  "main_category": "Video Games",
+  "price": null,
   "average_rating": 4.1,
-  "rating_number": 6473
+  "image_url": null
  },
  {
-  "_id": "B0P87Q4X43",
-  "title": "Crystal Tactics (Nintendo Switch)",
-  "main_category": "Video Games",
-  "price": 49.99,
-  "average_rating": 3.8,
-  "rating_number": 2874
- },
- {
-  "_id": "B0SNB2029P",
-  "title": "Mystic Legends (Xbox Series X)",
-  "main_category": "Video Games",
-  "price": 69.99,
-  "average_rating": 4.5,
-  "rating_number": 8173
- },
- {
-  "_id": "B0TR0143VB",
-  "title": "Galaxy Party Deluxe Edition (Nintendo Switch)",
-  "main_category": "Video Games",
-  "price": 14.99,
-  "average_rating": 4.5,
-  "rating_number": 7766
- },
- {
-  "_id": "B0RGQKK9G5",
-  "title": "Robot Racer Collection (PC)",
+  "_id": "B01BHGRS41",
+  "title": "Sample Mechanical Gaming Keyboard for Nintendo 3DS",
   "main_category": "Video Games",
   "price": null,
   "average_rating": 4.6,
-  "rating_number": 34
+  "image_url": null
  },
  {
-  "_id": "B0VJS93HGE",
-  "title": "Shadow Rally (Nintendo Switch)",
+  "_id": "B0SSTX829G",
+  "title": "Sample Wireless Gaming Headset for Nintendo 3DS",
+  "main_category": "Video Games",
+  "price": 168.75,
+  "average_rating": 4.4,
+  "image_url": null
+ },
+ {
+  "_id": "B0UUBARCL2",
+  "title": "Sample Rechargeable Battery Pack for Xbox Series X",
   "main_category": "Video Games",
   "price": 49.99,
-  "average_rating": 4.0,
-  "rating_number": 3675
+  "average_rating": 3.7,
+  "image_url": null
  },
  {
-  "_id": "B0TWR69RRB",
-  "title": "Star Racer (PC)",
+  "_id": "B0Q36SRC9G",
+  "title": "Sample Charging Dock for Nintendo 3DS",
   "main_category": "Video Games",
-  "price": 59.99,
-  "average_rating": 3.5,
-  "rating_number": 3192
+  "price": 89.99,
+  "average_rating": 4.8,
+  "image_url": null
  },
  {
-  "_id": "B0ZQ7CX2Z1",
-  "title": "Robot Strike Deluxe Edition (PC)",
+  "_id": "B0DY9KHZ4J",
+  "title": "Pixel Quest (PlayStation 5)",
+  "main_category": "Video Games",
+  "price": 49.99,
+  "average_rating": 4.4,
+  "image_url": null
+ },
+ {
+  "_id": "B0JR6H8V8Y",
+  "title": "Sample Carrying Case for Xbox Series X",
+  "main_category": "Video Games",
+  "price": null,
+  "average_rating": 4.4,
+  "image_url": null
+ },
+ {
+  "_id": "B0RNR8NCDA",
+  "title": "Sample Mechanical Gaming Keyboard for Xbox Series X",
+  "main_category": "Video Games",
+  "price": null,
+  "average_rating": 4.2,
+  "image_url": null
+ },
+ {
+  "_id": "B0LRZ66YPX",
+  "title": "Sample Pro Controller for Nintendo 3DS",
+  "main_category": "Video Games",
+  "price": null,
+  "average_rating": 4.6,
+  "image_url": null
+ },
+ {
+  "_id": "B00KZKWUM3",
+  "title": "Frozen Strike (Xbox Series X)",
   "main_category": "Video Games",
   "price": 59.99,
+  "average_rating": 3.7,
+  "image_url": null
+ },
+ {
+  "_id": "B0F375VAEV",
+  "title": "Sample Pro Controller for Nintendo Switch",
+  "main_category": "Video Games",
+  "price": null,
   "average_rating": 4.5,
-  "rating_number": 8283
+  "image_url": null
  },
  {
-  "_id": "B0VNQ5QSUG",
-  "title": "Iron Odyssey (PlayStation 5)",
+  "_id": "B0WUKQYWZH",
+  "title": "Shadow Tactics (PC)",
   "main_category": "Video Games",
-  "price": 9.99,
-  "average_rating": 4.3,
-  "rating_number": 3670
+  "price": null,
+  "average_rating": 4.2,
+  "image_url": null
+ },
+ {
+  "_id": "B0BZ10NZ0K",
+  "title": "Turbo Rally (Xbox Series X)",
+  "main_category": "Video Games",
+  "price": 59.99,
+  "average_rating": 3.8,
+  "image_url": null
+ },
+ {
+  "_id": "B0UB3EVFXF",
+  "title": "Iron Arena (Nintendo Switch)",
+  "main_category": "Video Games",
+  "price": null,
+  "average_rating": 3.7,
+  "image_url": null
+ },
+ {
+  "_id": "B0G3RQ79X5",
+  "title": "Starfall Racer (PlayStation 5)",
+  "main_category": "Video Games",
+  "price": null,
+  "average_rating": 4.0,
+  "image_url": null
+ },
+ {
+  "_id": "B0C2YA0F5B",
+  "title": "Frozen Strike (Nintendo 3DS)",
+  "main_category": "Video Games",
+  "price": null,
+  "average_rating": 4.5,
+  "image_url": null
+ },
+ {
+  "_id": "B0KRL0LWP0",
+  "title": "Sample Screen Protector for PC",
+  "main_category": "Video Games",
+  "price": null,
+  "average_rating": 4.0,
+  "image_url": null
+ },
+ {
+  "_id": "B05B6CWGNM",
+  "title": "Sample Carrying Case for Nintendo 3DS",
+  "main_category": "Video Games",
+  "price": null,
+  "average_rating": 4.4,
+  "image_url": null
+ },
+ {
+  "_id": "B0V6S71XF6",
+  "title": "Sample Screen Protector for PlayStation 5",
+  "main_category": "Video Games",
+  "price": 49.99,
+  "average_rating": 3.7,
+  "image_url": null
+ },
+ {
+  "_id": "B0KMAPKJFY",
+  "title": "Galaxy League (Nintendo 3DS)",
+  "main_category": "Video Games",
+  "price": null,
+  "average_rating": 4.5,
+  "image_url": null
+ },
+ {
+  "_id": "B0F8VBN2NF",
+  "title": "Lost Frontier (PC)",
+  "main_category": "Video Games",
+  "price": 49.99,
+  "average_rating": 3.9,
+  "image_url": null
  }
 ]

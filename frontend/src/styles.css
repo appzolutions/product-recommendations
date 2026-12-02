@@ -149,19 +149,15 @@ h2 {
   padding: 0;
 }
 .history li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
   padding: 0.65rem 0;
   border-top: 1px solid var(--line);
 }
 .history-title {
   display: block;
   font-weight: 700;
-}
-.history-meta {
-  display: flex;
-  gap: 0.75rem;
-  align-items: center;
-  font-size: 0.9rem;
-  color: var(--ink-soft);
 }
 .stars { color: var(--yellow-deep); letter-spacing: 0.05em; }
 .stars-empty { color: var(--line); }
@@ -191,7 +187,7 @@ h2 {
 }
 .pick {
   display: grid;
-  grid-template-columns: 3rem 1fr auto;
+  grid-template-columns: 2.5rem 4rem 1fr;
   gap: 1rem;
   align-items: center;
   padding: 0.85rem 1.1rem;
@@ -210,43 +206,34 @@ h2 {
   font-size: 1.05rem;
 }
 .pick-meta {
-  margin: 0.1rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 1rem;
+  margin: 0.15rem 0 0;
   font-size: 0.9rem;
   color: var(--ink-soft);
 }
-.pick.top { padding-top: 1.2rem; padding-bottom: 1.2rem; }
+.price { color: var(--ink); font-weight: 700; }
+.no-price { font-style: italic; }
+
+/* product picture: the ranked list reads like a shop shelf */
+.thumb {
+  width: 4rem;
+  height: 4rem;
+  object-fit: contain;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.thumb-empty {
+  background:
+    repeating-linear-gradient(45deg, var(--slate) 0 6px, #dfe4ec 6px 12px);
+}
+.pick.top { padding-top: 1.2rem; padding-bottom: 1.2rem; grid-template-columns: 2.5rem 6rem 1fr; }
+.pick.top .thumb { width: 6rem; height: 6rem; border-color: var(--yellow); border-width: 3px; }
 .pick.top .rank { font-size: 2.6rem; color: var(--ink); }
 .pick.top h3 { font-size: 1.3rem; }
 
-.pick-score { text-align: right; }
-
-/* the one bold element: a five-segment "health bar" for the predicted rating */
-.meter {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-}
-.meter-cell {
-  position: relative;
-  width: 1.1rem;
-  height: 0.85rem;
-  border: 2px solid var(--ink);
-  border-radius: 2px;
-  background: var(--slate);
-  overflow: hidden;
-}
-.meter-fill {
-  position: absolute;
-  inset: 0 auto 0 0;
-  background: var(--yellow);
-}
-.meter-value {
-  font-family: var(--font-display);
-  font-weight: 700;
-  margin-left: 0.4rem;
-  min-width: 2rem;
-  text-align: left;
-}
 
 .foot {
   margin-top: 3rem;
@@ -261,8 +248,8 @@ h2 {
   .search button[type="submit"] { padding: 0.75rem; }
   .results { grid-template-columns: 1fr; gap: 2rem; }
   .picks { order: -1; }
-  .pick { grid-template-columns: 2.25rem 1fr; }
-  .pick-score { grid-column: 2; text-align: left; }
+  .pick, .pick.top { grid-template-columns: 2rem 3.5rem 1fr; gap: 0.75rem; }
+  .thumb, .pick.top .thumb { width: 3.5rem; height: 3.5rem; }
   .pick.top .rank { font-size: 2rem; }
 }
 

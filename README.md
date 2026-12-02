@@ -1,30 +1,29 @@
-# Game Picks: product recommendation web app
+# Game Picks: product recommendation web app (Group 10)
 
-The App lead's part of the group project: a web page where you enter an Amazon user ID and see the top 10 video games the ALS model recommends for that user, next to the games they rated before.
+Steps 5 and 6 of the group project: a web page where you enter an Amazon user ID and see the 10 products the ALS model recommends for that user, next to what they rated before.
 
 ```
-React page  ->  FastAPI back end  ->  MongoDB Atlas
-(frontend/)     (backend/)            (filled by the Spark notebooks in Databricks)
+React page  ->  FastAPI back end  ->  MongoDB Atlas (team cluster, read-only user team_reader)
+(frontend/)     (backend/)            filled by step 3–4 in Databricks
 ```
 
-Until the real data is in MongoDB, the back end uses **sample data** in `backend/fixtures/` (8 made-up users, 48 made-up games) in exactly the same shape. Switching to the real database is only a setting: `MONGODB_URI`.
+Live: page https://game-picks-qhlk.onrender.com · API https://game-picks-api.onrender.com/docs
+
+Without a database connection, the back end uses **sample data** in `backend/fixtures/` (same layout as Atlas, made-up products; the 3 demo users exist there too). Connecting to Atlas is only a setting: `MONGODB_URI`.
 
 | File | What it is |
 |---|---|
-| `api_contract.md` | The agreed MongoDB layout and API responses. **Share this with the Precompute + storage lead.** |
-| `backend/app/main.py` | The API (endpoints) |
+| `api_contract.md` | The Atlas layout, the API responses, the demo users |
+| `backend/app/main.py` | The API (endpoints, timing) |
 | `backend/app/repository.py` | Reads data from the sample files or from MongoDB |
-| `backend/tests/test_api.py` | Automatic tests (run against sample data and a simulated MongoDB) |
-| `backend/scripts/measure_latency.py` | Measures response time, for Objective 4 in the proposal |
-| `backend/scripts/load_fixtures_to_mongo.py` | Copies the sample data into Atlas, to test the connection early |
-| `backend/scripts/build_from_databricks.py` | Builds the app's data from the team's Databricks outputs as they are |
-| `backend/scripts/import_spark_output.py` | Checks the JSON files exported from Databricks and uploads them to Atlas |
+| `backend/tests/test_api.py` | Automatic tests (sample data and a simulated MongoDB in the Atlas layout) |
+| `backend/scripts/measure_latency.py` | Measures response and MongoDB lookup times (proposal objective 4) |
 | `frontend/` | The React page (Vite) |
 | `render.yaml` | Settings to host both parts on Render for free |
 
 ## 1. Run it on your Mac
 
-You need **Python 3.10+** and **Node.js 18+** (check with `python3 --version` and `node --version`; install Node from nodejs.org if needed).
+You need **Python 3.10+** and **Node.js 18+**.
 
 **Terminal window 1: back end**
 ```
@@ -35,7 +34,7 @@ pip install -r requirements.txt
 cp .env.example .env
 uvicorn app.main:app --reload
 ```
-Open http://localhost:8000/docs to see and try the API.
+Open http://localhost:8000/docs to try the API.
 
 **Terminal window 2: front end**
 ```
@@ -44,52 +43,29 @@ cp .env.example .env
 npm install
 npm run dev
 ```
-Open http://localhost:5173 and click a sample user.
+Open http://localhost:5173 and click a demo user.
 
-## 2. Run the tests and the speed measurement
-With the back end's virtual environment active (`source .venv/bin/activate`), in `backend/`:
+## 2. Connect to the team's MongoDB Atlas
+In `backend/.env` (never committed):
+```
+MONGODB_URI=mongodb+srv://team_reader:<password>@group10-recommender.0qekcpg.mongodb.net/
+MONGODB_DB=recommender
+```
+Use the `team_reader` password from the private group chat. If the password contains special characters (`@ : / ? # %`), they must be URL-encoded.
+Restart the back end: http://localhost:8000/health should say `"data_source": "mongodb"`.
+
+## 3. Tests and timing
+With the virtual environment active, in `backend/`:
 ```
 pytest
-python scripts/measure_latency.py
+python scripts/measure_latency.py                                    # local
+python scripts/measure_latency.py https://game-picks-api.onrender.com --requests 100   # live
 ```
-`pytest` should end with **14 passed**. The speed script prints the median and 95th-percentile response time, which you can paste into the report.
+`pytest` should end with **16 passed**. The timing script prints the median and 95th-percentile total time, server time, and MongoDB lookup time.
 
-## 3. Connect to MongoDB Atlas
-1. Get the connection string from whoever created the Atlas cluster (Atlas > Connect > Drivers). It looks like `mongodb+srv://user:password@cluster0.xxxx.mongodb.net/`.
-2. Put it in `backend/.env`: `MONGODB_URI=mongodb+srv://...`
-3. In Atlas > Network Access, allow your IP address (or `0.0.0.0/0` for the demo).
-4. Restart the back end. http://localhost:8000/health should now say `"data_source": "mongodb"`.
+## 4. Hosting on Render
+Both services are created from `render.yaml` (New + > Blueprint). Environment settings:
+- **game-picks-api:** `MONGODB_URI` (as above), `MONGODB_DB=recommender`, `ALLOWED_ORIGINS=https://game-picks-qhlk.onrender.com`
+- **game-picks:** `VITE_API_URL=https://game-picks-api.onrender.com` (then Manual Deploy, because the page reads it at build time)
 
-**Before the real data exists**, you can test the connection with the sample data:
-```
-python scripts/load_fixtures_to_mongo.py --replace-real
-```
-This writes the sample users and games into the `products` and `users` collections. Only use `--replace-real` while those collections are still empty; once the Spark notebook has written the real data, run it without the flag (it then writes to `products_sample` and `users_sample` instead).
-
-**Loading the real data (recommended way):** build the app's data yourself from the team's Databricks outputs as they are. See `api_contract.md`, section 4. In short, download `reviews_indexed`, the ALS output and `meta_Video_Games.jsonl.gz` from the shared Volume, then from `backend/`:
-```
-pip install -r requirements-data.txt
-python scripts/build_from_databricks.py --reviews <reviews_indexed> --recs <als_recs> --meta <meta_Video_Games.jsonl.gz>
-python scripts/import_spark_output.py --users app_data/users.jsonl --products app_data/products.jsonl --dry-run
-python scripts/import_spark_output.py --users app_data/users.jsonl --products app_data/products.jsonl
-```
-
-**Alternative:** if a teammate exports ready-made JSON folders (format in `api_contract.md`, section 3), download them, then from `backend/`:
-```
-python scripts/import_spark_output.py --users path/to/users --products path/to/products --dry-run
-python scripts/import_spark_output.py --users path/to/users --products path/to/products
-```
-The first command only checks the files; the second uploads them (it replaces the `users` and `products` collections).
-
-Never commit the `.env` file: it contains the database password. `.gitignore` already excludes it.
-
-## 4. Host it for free on Render
-1. Put this folder in a GitHub repository.
-2. In Render: **New + > Blueprint**, pick the repository. It reads `render.yaml` and creates two services.
-3. Fill in the three values it asks for:
-   - `MONGODB_URI`: the Atlas connection string
-   - `VITE_API_URL`: the back end's address, for example `https://game-picks-api.onrender.com`
-   - `ALLOWED_ORIGINS`: the page's address, for example `https://game-picks.onrender.com`
-4. In Atlas > Network Access, allow `0.0.0.0/0` (Render's free plan has no fixed IP address).
-
-**Free plan reminder:** the back end sleeps after 15 minutes without visitors, and the first request then takes about a minute. Open the page a few minutes before the demo, and run `measure_latency.py` against the live address only after it has woken up.
+The free back end sleeps after 15 minutes idle; the first request then takes about a minute. Open the page before a demo, and measure times only once it's awake.

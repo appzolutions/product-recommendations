@@ -9,6 +9,7 @@ from typing import Optional
 
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
 from .repository import FixtureRepository, MongoRepository
@@ -19,6 +20,8 @@ try:                                   # read settings from a .env file if one e
 except ImportError:
     pass
 
+MAX_RATED_SHOWN = 10                   # past ratings returned for the page (some users have hundreds)
+
 
 def build_repository():
     uri = os.getenv("MONGODB_URI")
@@ -27,8 +30,8 @@ def build_repository():
     return FixtureRepository()
 
 
-app = FastAPI(title="Product Recommender API", version="1.0.0",
-              description="Returns pre-computed ALS recommendations for Amazon Video Games users.")
+app = FastAPI(title="Product Recommender API", version="2.0.0",
+              description="Serves the pre-computed ALS recommendations stored in MongoDB Atlas.")
 app.state.repo = build_repository()
 
 # Allow the React page (on another address) to call this API
@@ -38,13 +41,13 @@ app.add_middleware(
     allow_origins=[o.strip().rstrip("/") for o in allowed.split(",") if o.strip()],  # tolerate a trailing slash
     allow_methods=["GET"],
     allow_headers=["*"],
-    expose_headers=["X-Process-Time-Ms"],
+    expose_headers=["X-Process-Time-Ms", "X-DB-Time-Ms"],
 )
 
 
 @app.middleware("http")
 async def add_process_time(request: Request, call_next):
-    """Measure how long each request takes on the server (Objective 4)."""
+    """Total time the server spends on each request."""
     start = time.perf_counter()
     response = await call_next(request)
     response.headers["X-Process-Time-Ms"] = f"{(time.perf_counter() - start) * 1000:.2f}"
@@ -52,27 +55,27 @@ async def add_process_time(request: Request, call_next):
 
 
 # ---------- response shapes (see api_contract.md) ----------
-class Recommendation(BaseModel):
+class Product(BaseModel):
     rank: int
-    product_id: str
-    predicted_rating: float
+    parent_asin: str
     title: Optional[str] = None
     price: Optional[float] = None
     average_rating: Optional[float] = None
-    image: Optional[str] = None
+    image_url: Optional[str] = None
 
 
-class PastRating(BaseModel):
-    product_id: str
+class RatedProduct(BaseModel):
+    parent_asin: str
     rating: float
-    timestamp: Optional[int] = None
     title: Optional[str] = None
 
 
 class RecommendationResponse(BaseModel):
     user_id: str
-    recommendations: list[Recommendation]
-    past_ratings: list[PastRating]
+    recommendations: list[Product]
+    rated: list[RatedProduct]
+    rated_total: int
+    db_lookup_ms: float
     server_time_ms: float
 
 
@@ -91,30 +94,50 @@ def sample_users(limit: int = Query(5, ge=1, le=20)):
     return {"user_ids": app.state.repo.sample_user_ids(limit)}
 
 
-@app.get("/api/users/{user_id}/recommendations", response_model=RecommendationResponse)
-def user_recommendations(user_id: str, limit: int = Query(10, ge=1, le=10)):
+def _recommendations(user_id: str, response_headers: dict):
     start = time.perf_counter()
     repo = app.state.repo
+
+    # MongoDB lookup (timed separately for the Q4 comparison): 1 read for the user, 1 read for all products
+    db_start = time.perf_counter()
     user = repo.get_user(user_id.strip())
     if not user:
-        raise HTTPException(status_code=404, detail=f"No recommendations found for user {user_id}")
+        raise HTTPException(status_code=404, detail="Unknown user_id")
+    rec_ids = list(user.get("recommendations", []))[:10]
+    rated_all = user.get("rated", [])
+    rated = rated_all[:MAX_RATED_SHOWN]
+    products = repo.get_products(rec_ids + [r["parent_asin"] for r in rated])
+    db_ms = (time.perf_counter() - db_start) * 1000
 
-    recs = sorted(user.get("recommendations", []), key=lambda r: r["rank"])[:limit]
-    past = user.get("past_ratings", [])[:10]
-    products = repo.get_products([r["product_id"] for r in recs] + [p["product_id"] for p in past])
-
-    def details(pid):
+    def info(pid):
         return products.get(pid, {})
 
-    return {
+    body = {
         "user_id": user["_id"],
+        # keep the stored order: position 1 = best
         "recommendations": [
-            {**r, "title": details(r["product_id"]).get("title"),
-             "price": details(r["product_id"]).get("price"),
-             "average_rating": details(r["product_id"]).get("average_rating"),
-             "image": details(r["product_id"]).get("image")}
-            for r in recs
+            {"rank": i, "parent_asin": pid, "title": info(pid).get("title"), "price": info(pid).get("price"),
+             "average_rating": info(pid).get("average_rating"), "image_url": info(pid).get("image_url")}
+            for i, pid in enumerate(rec_ids, start=1)
         ],
-        "past_ratings": [{**p, "title": details(p["product_id"]).get("title")} for p in past],
+        "rated": [{"parent_asin": r["parent_asin"], "rating": r["rating"], "title": info(r["parent_asin"]).get("title")}
+                  for r in rated],
+        "rated_total": len(rated_all),
+        "db_lookup_ms": round(db_ms, 2),
         "server_time_ms": round((time.perf_counter() - start) * 1000, 2),
     }
+    response_headers["X-DB-Time-Ms"] = f"{db_ms:.2f}"
+    return body
+
+
+@app.get("/recommendations/{user_id}", response_model=RecommendationResponse)
+def recommendations(user_id: str, request: Request):
+    headers = {}
+    body = _recommendations(user_id, headers)
+    return JSONResponse(content=RecommendationResponse(**body).model_dump(), headers=headers)
+
+
+# Older address, kept so earlier links keep working
+@app.get("/api/users/{user_id}/recommendations", response_model=RecommendationResponse, include_in_schema=False)
+def recommendations_legacy(user_id: str, request: Request):
+    return recommendations(user_id, request)

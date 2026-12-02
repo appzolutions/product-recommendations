@@ -5,7 +5,7 @@ Usage (API must be running):
     python scripts/measure_latency.py https://your-api.onrender.com --requests 100
 
 It first wakes the API (free hosting sleeps when idle), then calls the
-recommendations endpoint many times for random users and prints a summary
+GET /recommendations/{user_id} endpoint many times for random users and prints a summary
 you can paste into the report.
 """
 import argparse
@@ -29,14 +29,15 @@ def main():
         print(f"  first response: {(time.perf_counter() - t) * 1000:,.0f} ms (includes wake-up if it was asleep)")
 
         users = client.get(f"{base}/api/users/sample", params={"limit": 20}).json()["user_ids"]
-        total, server = [], []
+        total, server, db = [], [], []
         for i in range(args.requests):
             user = users[i % len(users)]
             t = time.perf_counter()
-            r = client.get(f"{base}/api/users/{user}/recommendations")
+            r = client.get(f"{base}/recommendations/{user}")
             total.append((time.perf_counter() - t) * 1000)
             r.raise_for_status()
             server.append(float(r.headers["X-Process-Time-Ms"]))
+            db.append(float(r.headers["X-DB-Time-Ms"]))
 
     def summary(name, values):
         values = sorted(values)
@@ -47,6 +48,7 @@ def main():
     print(f"\n{args.requests} requests to {base} (data source: {data_source})")
     summary("Total (network + server)", total)
     summary("Server only (X-Process-Time-Ms)", server)
+    summary("MongoDB lookup (X-DB-Time-Ms)", db)
 
 
 if __name__ == "__main__":

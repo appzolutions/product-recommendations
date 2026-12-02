@@ -1,13 +1,18 @@
 """Where the API gets its data from.
 
-Two interchangeable sources with the same methods:
-- FixtureRepository: reads the sample JSON files in /fixtures (works with no database).
-- MongoRepository: reads the real data from MongoDB Atlas.
+The layout matches what the Pre-compute + storage step wrote to MongoDB Atlas
+(see api_contract.md):
+  recommendations: {_id: user_id, recommendations: [10 parent_asin, best first], rated: [{parent_asin, rating}]}
+  products:        {_id: parent_asin, title, main_category, price|null, average_rating, image_url|null}
 
-main.py picks one based on the MONGODB_URI setting, so switching from sample data
-to the real database is a configuration change, not a code change.
+Two interchangeable sources with the same methods:
+- FixtureRepository: sample JSON files in /fixtures (same layout, made-up products), for working offline.
+- MongoRepository: the team's MongoDB Atlas (read-only user team_reader).
+
+main.py picks one based on the MONGODB_URI setting.
 """
 import json
+import os
 import random
 from pathlib import Path
 
@@ -19,7 +24,7 @@ class FixtureRepository:
 
     def __init__(self, folder: Path = FIXTURES_DIR):
         products = json.loads((folder / "products.json").read_text())
-        users = json.loads((folder / "users.json").read_text())
+        users = json.loads((folder / "recommendations.json").read_text())
         self.products = {p["_id"]: p for p in products}
         self.users = {u["_id"]: u for u in users}
 
@@ -41,17 +46,19 @@ class MongoRepository:
         if client is None:
             from pymongo import MongoClient
             client = MongoClient(uri, serverSelectionTimeoutMS=5000)
-        self.db = client[db_name]
+        db = client[db_name]
+        self.users = db[os.getenv("MONGODB_RECS_COLLECTION", "recommendations")]
+        self.products = db[os.getenv("MONGODB_PRODUCTS_COLLECTION", "products")]
 
     def get_user(self, user_id: str):
-        return self.db.users.find_one({"_id": user_id})
+        return self.users.find_one({"_id": user_id})
 
     def get_products(self, product_ids: list[str]) -> dict:
         if not product_ids:
             return {}
-        cursor = self.db.products.find({"_id": {"$in": product_ids}})   # one query for all products
-        return {p["_id"]: p for p in cursor}
+        # one query for all products; $in does not keep the order, so main.py re-orders
+        return {p["_id"]: p for p in self.products.find({"_id": {"$in": list(product_ids)}})}
 
     def sample_user_ids(self, limit: int) -> list[str]:
         pipeline = [{"$sample": {"size": limit}}, {"$project": {"_id": 1}}]
-        return [doc["_id"] for doc in self.db.users.aggregate(pipeline)]
+        return [doc["_id"] for doc in self.users.aggregate(pipeline)]

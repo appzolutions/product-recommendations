@@ -1,4 +1,8 @@
-"""Endpoint tests. Run from the backend folder:  pytest"""
+"""Endpoint tests. Run from the backend folder:  pytest
+
+Each test runs twice: against the sample files, and against an in-memory MongoDB
+filled in exactly the layout the team stored in Atlas.
+"""
 import json
 from pathlib import Path
 
@@ -10,9 +14,10 @@ from app import main
 from app.repository import FixtureRepository, MongoRepository
 
 FIXTURES = Path(__file__).resolve().parent.parent / "fixtures"
-USERS = json.loads((FIXTURES / "users.json").read_text())
+USERS = json.loads((FIXTURES / "recommendations.json").read_text())
 PRODUCTS = json.loads((FIXTURES / "products.json").read_text())
-KNOWN_USER = USERS[0]["_id"]
+DEMO_USER = "AE222HFZDH6BPTYFOUWGGU63YSIQ"
+HEAVY_USER = max(USERS, key=lambda u: len(u["rated"]))
 
 
 def fixture_repo():
@@ -20,10 +25,9 @@ def fixture_repo():
 
 
 def mongo_repo():
-    """A fake in-memory MongoDB filled with the sample data, to test the MongoDB code path."""
     client = mongomock.MongoClient()
     client["recommender"].products.insert_many([dict(p) for p in PRODUCTS])
-    client["recommender"].users.insert_many([dict(u) for u in USERS])
+    client["recommender"].recommendations.insert_many([dict(u) for u in USERS])
     return MongoRepository("mongodb://test", client=client)
 
 
@@ -35,55 +39,60 @@ def client(request):
 
 def test_health(client):
     r = client.get("/health")
-    assert r.status_code == 200
-    assert r.json()["status"] == "ok"
+    assert r.status_code == 200 and r.json()["status"] == "ok"
 
 
-def test_recommendations_shape_and_order(client):
-    r = client.get(f"/api/users/{KNOWN_USER}/recommendations")
+def test_recommendations_keep_stored_order(client):
+    r = client.get(f"/recommendations/{DEMO_USER}")
     assert r.status_code == 200
     body = r.json()
-    assert body["user_id"] == KNOWN_USER
-    assert len(body["recommendations"]) == 10
-    assert [x["rank"] for x in body["recommendations"]] == list(range(1, 11))
-    scores = [x["predicted_rating"] for x in body["recommendations"]]
-    assert scores == sorted(scores, reverse=True)
-    assert all(x["title"] for x in body["recommendations"])      # product details were joined in
-    assert len(body["past_ratings"]) >= 1
-    assert body["server_time_ms"] >= 0
-    assert "X-Process-Time-Ms" in r.headers
+    stored = next(u for u in USERS if u["_id"] == DEMO_USER)
+    assert [p["parent_asin"] for p in body["recommendations"]] == stored["recommendations"]   # $in must not reorder
+    assert [p["rank"] for p in body["recommendations"]] == list(range(1, 11))
+    assert all(p["title"] for p in body["recommendations"])          # product details joined in
+    assert "score" not in body["recommendations"][0]                 # never sent to the page
 
 
-def test_limit(client):
-    r = client.get(f"/api/users/{KNOWN_USER}/recommendations?limit=3")
-    assert [x["rank"] for x in r.json()["recommendations"]] == [1, 2, 3]
+def test_missing_price_is_null(client):
+    body = client.get(f"/recommendations/{DEMO_USER}").json()
+    no_price = {p["_id"] for p in PRODUCTS if p["price"] is None}
+    for p in body["recommendations"]:
+        if p["parent_asin"] in no_price:
+            assert p["price"] is None
 
 
-def test_limit_out_of_range(client):
-    assert client.get(f"/api/users/{KNOWN_USER}/recommendations?limit=0").status_code == 422
-    assert client.get(f"/api/users/{KNOWN_USER}/recommendations?limit=11").status_code == 422
+def test_rated_panel_and_timing(client):
+    r = client.get(f"/recommendations/{HEAVY_USER['_id']}")
+    body = r.json()
+    assert body["rated_total"] == len(HEAVY_USER["rated"])
+    assert len(body["rated"]) == min(10, len(HEAVY_USER["rated"]))
+    assert body["rated"][0]["title"]
+    assert body["db_lookup_ms"] >= 0 and body["server_time_ms"] >= body["db_lookup_ms"]
+    assert "X-DB-Time-Ms" in r.headers and "X-Process-Time-Ms" in r.headers
 
 
 def test_unknown_user_returns_404(client):
-    r = client.get("/api/users/NOT_A_REAL_USER/recommendations")
+    r = client.get("/recommendations/NOT_A_REAL_USER")
     assert r.status_code == 404
-    assert "NOT_A_REAL_USER" in r.json()["detail"]
+    assert r.json() == {"detail": "Unknown user_id"}
 
 
-def test_missing_product_details_do_not_break(client):
+def test_old_address_still_works(client):
+    r = client.get(f"/api/users/{DEMO_USER}/recommendations")
+    assert r.status_code == 200 and len(r.json()["recommendations"]) == 10
+
+
+def test_product_missing_from_catalog_does_not_break(client):
     repo = main.app.state.repo
     original = repo.get_products
-    repo.get_products = lambda ids: {}            # simulate products missing from the catalog
+    repo.get_products = lambda ids: {}
     try:
-        r = client.get(f"/api/users/{KNOWN_USER}/recommendations")
-        assert r.status_code == 200
-        assert r.json()["recommendations"][0]["title"] is None
+        r = client.get(f"/recommendations/{DEMO_USER}")
+        assert r.status_code == 200 and r.json()["recommendations"][0]["title"] is None
     finally:
         repo.get_products = original
 
 
 def test_sample_users(client):
-    r = client.get("/api/users/sample?limit=3")
-    ids = r.json()["user_ids"]
-    assert len(ids) == 3
-    assert set(ids) <= {u["_id"] for u in USERS}
+    ids = client.get("/api/users/sample?limit=3").json()["user_ids"]
+    assert len(ids) == 3 and set(ids) <= {u["_id"] for u in USERS}
